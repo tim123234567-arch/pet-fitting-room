@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Online Fitting Room | 寵物線上試衣間</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background decorative elements -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+
+        <header class="app-header">
+            <h1>Pet <span>Try-on</span></h1>
+            <p>AI-Powered Pet Online Fitting Room</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Left: Preview Section -->
+            <section class="preview-section glass-panel">
+                <div class="image-container" id="imageContainer">
+                    <img id="previewImage" src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&q=80&w=800" alt="Default Dog" class="active">
+                    <div class="loading-overlay" id="loadingOverlay">
+                        <div class="spinner"></div>
+                        <p>AI is generating the perfect fit...</p>
+                    </div>
+                </div>
+                <div class="upload-controls">
+                    <label for="imageUpload" class="upload-btn">
+                        <span>Upload Photo</span>
+                        <input type="file" id="imageUpload" accept="image/*" hidden>
+                    </label>
+                    <button id="useDefaultBtn" class="secondary-btn">Use Default</button>
+                </div>
+            </section>
+
+            <!-- Right: Control Panel -->
+            <section class="control-panel glass-panel">
+                <!-- API Settings -->
+                <div class="control-group config-group">
+                    <label for="apiKey">OpenAI API Key <span class="badge">For Local Test</span></label>
+                    <input type="password" id="apiKey" placeholder="sk-..." class="glass-input">
+                </div>
+
+                <!-- Breed & Angle -->
+                <div class="control-group">
+                    <h3>1. Dog Profile</h3>
+                    <div class="grid-2">
+                        <div class="input-field">
+                            <label>Breed</label>
+                            <select id="breedSelect" class="glass-input">
+                                <option value="poodle">Poodle (貴賓)</option>
+                                <option value="shiba">Shiba Inu (柴犬)</option>
+                                <option value="corgi">Corgi (柯基)</option>
+                                <option value="bichon">Bichon Frise (比熊)</option>
+                                <option value="frenchie">French Bulldog (法鬥)</option>
+                                <option value="golden">Golden Retriever (黃金獵犬)</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label>Angle</label>
+                            <select id="angleSelect" class="glass-input">
+                                <option value="front">Front (正面)</option>
+                                <option value="side45">Side 45° (側邊45度)</option>
+                                <option value="side">Side (側身)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Body Shape -->
+                <div class="control-group">
+                    <h3>2. Body Shape Adjustments</h3>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label>Chest Girth (胸圍)</label>
+                            <span id="chestValue">50%</span>
+                        </div>
+                        <input type="range" id="chestSlider" min="0" max="100" value="50" class="premium-slider">
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label>Body Length (身長)</label>
+                            <span id="lengthValue">50%</span>
+                        </div>
+                        <input type="range" id="lengthSlider" min="0" max="100" value="50" class="premium-slider">
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label>Weight (胖瘦)</label>
+                            <span id="weightValue">50%</span>
+                        </div>
+                        <input type="range" id="weightSlider" min="0" max="100" value="50" class="premium-slider">
+                    </div>
+                </div>
+
+                <!-- Clothing & Material -->
+                <div class="control-group">
+                    <h3>3. Clothing & Material</h3>
+                    <div class="input-field">
+                        <label>Style</label>
+                        <div class="style-selector" id="styleSelector">
+                            <button class="style-btn active" data-style="tshirt">T-Shirt</button>
+                            <button class="style-btn" data-style="sweater">Sweater</button>
+                            <button class="style-btn" data-style="jacket">Jacket</button>
+                            <button class="style-btn" data-style="dress">Dress</button>
+                        </div>
+                    </div>
+                    <div class="input-field mt-3">
+                        <label>Material Pattern</label>
+                        <div class="pattern-selector" id="patternSelector">
+                            <div class="pattern-item active" style="background: #ff9999;" data-pattern="solid-pink"></div>
+                            <div class="pattern-item" style="background: repeating-linear-gradient(45deg, #606dbc, #606dbc 10px, #465298 10px, #465298 20px);" data-pattern="stripe-blue"></div>
+                            <div class="pattern-item" style="background: radial-gradient(circle, #f9a826 20%, #f9a826 20%, transparent 20%, transparent); background-size: 15px 15px; background-color: #fff;" data-pattern="polkadot"></div>
+                            <div class="pattern-item" style="background: #333;" data-pattern="solid-black"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <div class="action-group">
+                    <button id="generateBtn" class="primary-btn glass-btn">
+                        <span class="btn-text">Generate Try-on Effect</span>
+                        <svg class="sparkle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5z"></path></svg>
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
